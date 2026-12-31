@@ -1,0 +1,33 @@
+[package]
+name = "gallery"
+version = "0.1.0"
+edition = "2024"
+description = "Gallery: Zarus OS's photos and videos, a program of its own"
+
+[[bin]]
+name = "gallery"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+lzapp = { path = "shared/apps/lzapp" }
+lzcommon = { path = "shared/apps/common", features = ["x86"] }
+spin = { path = "spin" }
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+zune-jpeg = { version = "0.4", default-features = false, features = ["x86"] }
+
+[patch.crates-io]
+# As for the kernel: threads keep no AVX registers, so nothing may choose them by itself.
+cpufeatures = { path = "shared/vendor/cpufeatures" }
+
+[workspace]
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.dev]
+panic = "abort"

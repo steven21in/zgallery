@@ -1,0 +1,7 @@
+[build]
+target = "x86_64-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+# As apps/hello-win: Rust's own LLD links it, no import libraries or C runtime.
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=lld-link", "-C", "link-arg=/ENTRY:start", "-C", "link-arg=/SUBSYSTEM:CONSOLE", "-C", "link-arg=/NODEFAULTLIB", "--cfg", "chacha20_backend=\"soft\"", "--cfg", "poly1305_backend=\"soft\""]

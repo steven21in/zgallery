@@ -1,0 +1,21 @@
+[package]
+name = "lzcommon"
+version = "0.1.0"
+edition = "2024"
+description = "Files that Zarus OS's system and its apps both use: pictures, film, dates, the private album's lock"
+
+[features]
+# Read photos with SSE and AVX. (Not in the kernel, whose threads keep no AVX registers.)
+x86 = ["zune-jpeg/x86"]
+
+[dependencies]
+# The private album (gallerylock.rs).
+argon2 = { version = "0.6", default-features = false }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+zune-jpeg = { version = "0.4", default-features = false }
+
+[patch.crates-io]
+# As for the kernel: threads keep no AVX registers, so nothing may choose them by itself.
+cpufeatures = { path = "../../vendor/cpufeatures" }
+

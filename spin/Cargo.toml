@@ -1,0 +1,8 @@
+[package]
+name = "spin"
+version = "0.0.1"
+edition = "2024"
+description = "The spin locks the kernel's files ask for; while one waits, its thread lets the others run"
+
+[dependencies]
+real = { package = "spin", version = "0.12", default-features = false, features = ["mutex", "spin_mutex", "once"] }

@@ -1,0 +1,7 @@
+[package]
+name = "cpufeatures"
+# (Above every real 0.3 version, so Cargo takes this one: see [patch.crates-io].)
+version = "0.3.999"
+edition = "2024"
+publish = false
+description = "Stands in for the crate of that name: answers that no CPU feature is there"
